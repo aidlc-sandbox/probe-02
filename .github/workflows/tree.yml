@@ -1,5 +1,5 @@
-# Probe of wave-0 tickets 02 to 05: GitHub reads the whole tree of the stubs' calls at startup.
-# Nothing runs: the calling jobs are skipped, and no secret is passed.
+# Probe of wave-0 tickets 02 to 05: GitHub reads the whole tree of the `aidlc` stub's call at startup.
+# Nothing runs: the calling job is skipped, and no secret is passed.
 name: tree
 on: workflow_dispatch
 permissions: {}
@@ -13,10 +13,3 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-  checks:
-    if: false
-    uses: aidlc-sandbox/aidlc/.github/workflows/target-checks.yml@skipped-not-failed-in-the-red-draft-comment
-    with:
-      kind: service
-    permissions:
-      contents: read
