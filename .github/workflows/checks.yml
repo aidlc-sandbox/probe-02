@@ -6,7 +6,7 @@ permissions: {}
 jobs:
   checks:
     if: false
-    uses: aidlc-sandbox/aidlc/.github/workflows/target-checks.yml@skipped-not-failed-in-the-red-draft-comment
+    uses: aidlc-sandbox/aidlc/.github/workflows/target-checks.yml@deployment-overlays-in-the-self-check
     with:
       kind: service
     permissions:

@@ -6,7 +6,7 @@ permissions: {}
 jobs:
   aidlc:
     if: false
-    uses: aidlc-sandbox/aidlc/.github/workflows/aidlc.yml@skipped-not-failed-in-the-red-draft-comment
+    uses: aidlc-sandbox/aidlc/.github/workflows/aidlc.yml@deployment-overlays-in-the-self-check
     permissions:
       actions: read
       checks: read
