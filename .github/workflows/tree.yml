@@ -1,0 +1,15 @@
+# Probe of wave-0 ticket 02: GitHub reads the whole tree of the stub's call at startup.
+# Nothing runs: the calling job is skipped, and no secret is passed.
+name: tree
+on: workflow_dispatch
+permissions: {}
+jobs:
+  aidlc:
+    if: false
+    uses: aidlc-sandbox/aidlc/.github/workflows/aidlc.yml@agent-record-on-gh-aw
+    permissions:
+      actions: read
+      checks: read
+      contents: write
+      issues: write
+      pull-requests: write
