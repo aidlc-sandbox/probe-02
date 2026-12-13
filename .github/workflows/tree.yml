@@ -1,4 +1,4 @@
-# Probe of wave-0 tickets 02 and 03: GitHub reads the whole tree of the stub's call at startup.
+# Probe of wave-0 tickets 02, 03 and 04: GitHub reads the whole tree of the stub's call at startup.
 # Nothing runs: the calling job is skipped, and no secret is passed.
 name: tree
 on: workflow_dispatch
@@ -6,7 +6,7 @@ permissions: {}
 jobs:
   aidlc:
     if: false
-    uses: aidlc-sandbox/aidlc/.github/workflows/aidlc.yml@max-turns-back-to-200-and-100
+    uses: aidlc-sandbox/aidlc/.github/workflows/aidlc.yml@refused-shell-forms-in-the-instruction-file
     permissions:
       actions: read
       checks: read
