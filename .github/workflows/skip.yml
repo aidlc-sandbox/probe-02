@@ -1,0 +1,75 @@
+# Probe of wave-0 ticket 14: which condition runs a job after one skipped by its own condition.
+name: skip
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        default: app
+permissions: {}
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    outputs:
+      actors: ${{ steps.o.outputs.actors }}
+      ready: ${{ steps.o.outputs.ready }}
+    steps:
+      - id: o
+        run: |
+          echo 'actors=["aidlc-sandbox-agent[bot]","fabio-vitali"]' >> "$GITHUB_OUTPUT"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+  sources:
+    if: inputs.kind == 'service'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo sources
+  devkit:
+    needs: sources
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo devkit
+  operations:
+    needs: [context, devkit]
+    if: ${{ !cancelled() && needs.context.result == 'success' && needs.devkit.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo operations
+  ready-folded:
+    needs: [context, devkit, operations]
+    if: >-
+      !cancelled() &&
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled') &&
+      !contains(needs.*.result, 'skipped') &&
+      needs.context.outputs.ready == 'true' &&
+      contains(fromJSON(needs.context.outputs.actors), github.actor) &&
+      contains(fromJSON(needs.context.outputs.actors), github.triggering_actor)
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ready
+  ready-no-guard:
+    needs: [context, devkit, operations]
+    if: >-
+      !cancelled() &&
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled') &&
+      !contains(needs.*.result, 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ready
+  ready-guard-only:
+    needs: [context, devkit, operations]
+    if: >-
+      !cancelled() &&
+      needs.context.outputs.ready == 'true' &&
+      contains(fromJSON(needs.context.outputs.actors), github.actor) &&
+      contains(fromJSON(needs.context.outputs.actors), github.triggering_actor)
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ready
+  ready-wrapped:
+    needs: [context, devkit, operations]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') && needs.context.outputs.ready == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ready
