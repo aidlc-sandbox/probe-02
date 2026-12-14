@@ -73,3 +73,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo ready
+  ready-explicit:
+    needs: [context, devkit, operations]
+    if: >-
+      !cancelled() &&
+      needs.context.result == 'success' &&
+      needs.devkit.result == 'success' &&
+      needs.operations.result == 'success' &&
+      needs.context.outputs.ready == 'true' &&
+      contains(fromJSON(needs.context.outputs.actors), github.actor) &&
+      contains(fromJSON(needs.context.outputs.actors), github.triggering_actor)
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ready
+  needs-dump:
+    needs: [context, devkit, operations]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs.*.result) }}
+        run: echo "$NEEDS"
